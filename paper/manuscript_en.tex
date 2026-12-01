@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{S_{2p}(n,m)}
+\title{Even-linked double stars without a polarized pair\\and an exact Ramsey range}
+\author{Cunzhe Li}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a two-colouring of the conjectured order, we force an even-linked double star for every parameter triple in the absence of a polarized pair. A path rotation and a complete red cut deal with the transition between the two candidate orders. With a polarized pair we handle the cycle threshold $w\ge4h-3$ (equivalently $\max(n,2m+p)\ge2p-3$) and extend the short-leaf range using a path partition. Together with a published small-$n$ theorem of Liu and Chen, this determines the full slices $m=2$, $p=5,6,7$. We also give a short, self-contained counting proof of the sharp linear extremal bound for a broom.
+\end{abstract}
+All graphs are finite, simple, and undirected, and copies are subgraphs. The tree $\T$ has a spine on $2p$ vertices with $n$ and $m$ pendant leaves at its ends. Put $N=\max(2n+2p-1,n+2m+3p-1)$. A polarized pair consists of distinct vertices $r,b$ with a common set $L$ of $n+1$ red neighbours of $r$ and blue neighbours of $b$. The question and the polarized-pair framework come from the problem posed by C.~Karamchedu, M.~Karamchedu, M.~Klawe and A.~R.~Vindas-Mel\'endez (Conjecture~1 of arXiv:2611.19632v1). We give the arguments used here.
+\begin{theorem}\label{th}
+Let $p\ge2$ and $n\ge m\ge2$. Every red/blue $K_N$ without a polarized pair contains a monochromatic $\T$. For $2\le m\le p-3$,
+\[
+r(\T)=N\qquad\mathrm{if}\quad \max(n,2m+p)\ge2p-3,\quad 2(p-n-1)\le\min(n,m+1).
+\]
+For $p\in\{5,6,7\}$ and $m=2$ equality holds for every $n\ge2$.
+\end{theorem}
+The bipartition sizes are $n+p,m+p$. Two red cliques with a blue cut, of orders $(n+p-1,n+p-1)$ or $(n+m+2p-1,m+p-1)$, avoid the tree (see also Theorem~2.1 of \cite{lc}). Neither red component can hold its order, and the blue sides cannot accommodate its two classes in either order. The larger construction has $N-1$ vertices. Conversely a monochromatic $K_{n+p,m+p}$ suffices by alternating along its cut.
+
+\section{An ordered-interval proof for brooms}
+The following lemma gives a short, self-contained counting proof of the sharp Erd\H{o}s--S\'os bound for brooms (previously established for spider trees by Fan, Hong and Liu, arXiv:1804.06567, and cited as Lemma~20 of arXiv:2611.19632v1).
+\begin{lemma}
+Let $m\ge1$ and $j\ge1$. Write $B(m,j)$ for a $j$-vertex spine with $m$ leaves at one end. Every $B(m,j)$-free graph on $v$ vertices has $2e\le(m+j-2)v$.
+\end{lemma}
+\begin{proof}
+For $j=1$ use the maximum degree bound $m-1$. For $j\ge2$ order the vertices cyclically. Each ordered adjacent pair $(x,y)$ carries the open clockwise interval from $x$ to $y$. Either its left or its right endpoint is active. Initially the edge $xy$ is used. A valid step joins the active endpoint to an interior vertex and replaces the other endpoint by this vertex, which becomes active. The new interval is nested strictly inside the old arc apart from their shared endpoint. Thus all later internal vertices are fresh.
+
+Call a state successful at depth zero if its active endpoint has $m$ neighbours inside its open interval. For $i\ge0$, call a state successful at depth $i+1$ if some valid step leads to a successful state at depth $i$. For fixed right endpoint $y$, order its neighbours $x$ backwards from $y$. At depth zero, only the first $m$ pairs can fail; the left-active count is the same by reversing the order. At depth $i+1$, a right-active state $(x,y)$ fails precisely if none of its earlier neighbours $z$ in that list gives a successful left-active pair $(z,y)$ at depth $i$. The number of failures on the list is at most one plus the number of left-active failures on it, including when the entire list fails. The symmetric count holds for left-active states. Thus at either orientation at most $(m+i)v$ states fail at depth $i$. There are $2e$ pairs. A successful state at depth $j-2$ uses $j$ spine vertices and then $m$ fresh leaves. Disjoint copies of $K_{m+j-1}$ attain the bound at multiples of their order.
+\end{proof}
+
+\section{No polarized pair}
+Choose a vertex $u$ of maximum single-colour degree, attained in red. Its red and blue neighbourhoods are $A,B$, of sizes
+\[
+a=n+p-1+k,\quad b=M+p-1-k,\quad M=\max(n,2m+p).
+\]
+Since $a\ge b$, $k\ge0$. Every vertex has both degrees at least $b$. Every vertex other than $u$ has at most $n$ blue neighbours in $A$. Thus red degrees into $A$ are at least $d=p+k-1$ from $B$ and $d-1$ within $A$. A graph of minimum degree $s-1$ allows a path of order $s$ starting at any vertex, by extending to an unused neighbour each time.
+
+If $k\ge m+p$, the same greedy rule embeds any prescribed tree of order $2p-1+m$ in $A$ (place parents first). Take a broom with $2p-1$ spine vertices, join its tail to $u$, and take the $n$ leaves from unused $A$.
+
+For $p\le k<m+p$ put $z=m+p-k$. If $x\in A$ has $z$ red neighbours in $B$, reserve $k-p$ red neighbours of $x$ in $A$. The remaining minimum degree is at least $2p-2$, so a red path from $x$ on $2p-1$ vertices can end next to $u$. The reserved vertices and $z$ blue-side vertices red-adjacent to $x$ give its leaves. If $x\in B$ has $z-1$ red neighbours in $B$, reserve $k-p+1$ red neighbours in $A$, leaving another red neighbour there from which to start a path on $2p-2$ vertices (remaining minimum degree $2p-3$). Prepend $x$ and append $u$. In both constructions exactly $d$ vertices of $A$ are spent before choosing the $n$ leaves. Otherwise red degrees into $B$ are at most $z-1$ from $A$ and $z-2$ inside $B$. Summing red degrees on $B$ gives $b(b-z+2)\le a(z-1)$. This is impossible: $a\le b+2k$, $b\ge m+p+z-1>2(z-1)$ and $b-2z+3\ge k+2$.
+
+Now $0\le k<p$. Put $t=p-k$; thus $b=M+t-1$. A red $B(m,t)$ inside $B$ suffices. Its tail has a red neighbour in $A$ from which we grow a red $d$-vertex path inside $A$ and append $u$. The spine has $t+d+1=2p$ vertices and $a-d=n$. Otherwise the broom lemma gives the red cut bound
+\[
+e_R(A,B)\ge b^2-2e_R(B)\ge b(M-m+1).
+\]
+For $k=0$, necessarily $M=n$, $a=b$, and interchanging colours gives the same bound for the blue cut. But $2(M-m+1)>b$ since $M\ge2m+p$.
+
+For $1\le k<p$ some $a_0\in A$ has at least $m+t$ red neighbours in $B$. Indeed $a\le M+2p-t-1$ and
+\[
+(M+t-1)(M-m+1)-(M+2p-t-1)(m+t-1)>0.
+\]
+At $M=2m+p$ the difference is $4m+(p-t)^2+3p+t-2$ and its forward difference is $2M-2m+2>0$.
+
+Consider red paths from $a_0$ ending in $B$ with no consecutive $A$ vertices. Unless we can already embed the tree, one reaches $t$ vertices of $B$. For $t=1$ the first edge from $a_0$ suffices. Stop at the first visit reaching $t$ vertices of $B$ if it exists. Otherwise take a path maximizing its number $i<t$ of $B$ vertices and then minimizing its number $\alpha$ of $A$ vertices. It has $1\le\alpha\le i$. Write $v$ for the last vertex. It has no red neighbour in unused $B$. If an earlier $B$ vertex $b_j$ joined to $v$ in red is followed by an $A$ connector $a'$ and then $b_{j+1}$, replace the suffix $b_j,a',b_{j+1},\ldots,v$ by $b_j,v,\ldots,b_{j+1}$. This removes only the connector $a'$ and keeps all $i$ visits in $B$. Thus every red neighbour of $v$ on the $B$ part of the path precedes a direct $BB$ step. There are $i-\alpha$ such steps, so $v$ has at most $(i-\alpha)+\alpha=i$ red neighbours on the path.
+
+Since $v\in B$ is blue-adjacent to $u$, all remaining red neighbours of $v$ form a set $X$ in unused $A$, with $|X|\ge b-i\ge n$. Every unused $B$ vertex is blue-complete to $X$, or the path extends through $X$. Unused $B$ is nonempty. A polarized pair follows unless $|X|=n$. Write $P$ for the vertex set of the path. When $|X|=n$, each $y\in B\setminus P$ has already used its allowance of $n$ blue neighbours in $A$ on $X$. Hence $B\setminus P$ is red-complete to $A\setminus X$.
+Here $|A\setminus X|=d=p+k-1\ge p$ and $|B\setminus P|=b-i\ge M\ge2m+p$. In this red cut take an alternating path on $p$ vertices of $A\setminus X$ and $p-1$ of $B\setminus P$, with both ends in $A$.
+Join one end to $u$ to complete a $2p$-vertex spine. At the other end choose $m$ leaves among the at least $2m+1$ remaining vertices of $B\setminus P$, and at $u$ choose $n$ leaves among the $a-p=n+k-1$ remaining vertices of $A$.
+
+Returning to a path reaching $t$ vertices of $B$, truncate at the $t$th visit in $B$. If $\alpha$ vertices of $A$ have been used, append $d-\alpha\ge d-t=2k-1$ fresh $A$ vertices and then $u$. The first is available by the end vertex's red degree into $A$, and the remaining minimum degree in unused $A$ is $d-1-\alpha$. The spine uses $d$ vertices in $A$ and $t$ in $B$. Choose $n$ leaves for $u$ in unused $A$ and $m$ for $a_0$ in unused $B$.
+
+This argument covers the lower branch directly. Alternatively, for $p\ge3$ and $n\le2m+p-2$, induct on $p$ simultaneously over all $n\ge m\ge2$: the order for $(n+2,m,p-1)$ is at most $N$, and any $(n+2)$-polarized pair restricts to an $n$-polarized pair by keeping $n+1$ of its $n+3$ common neighbours. In a shorter red tree let $v$ precede its large centre $u$ and let $F$ be its $n+2$ leaves. Some $x\in F$ is red-adjacent to $v$, and some other $y\in F$ is red-adjacent to $x$, or $u,v$ or $u,x$ form a polarized pair. Replace $vu$ by $vxyu$. The base case $p=2$ is already proved above.
+
+\section{A polarized pair}
+Write $h=p-1$, assume $2\le m\le h-2$, and remove $L,r,b$ to leave $W$. Its order and the number of vertices outside a $2h$-cycle in it are
+\[
+ w=\max(n+2p-4,2m+3p-4),\qquad D=w-2h\ge h+2m-1.
+\]
+Relative to $L$, a vertex of $W$ is red-accessible if it has a red neighbour in $L$, and red-pure if all its edges to $L$ are red. Use the same terms in blue. A vertex inaccessible in one colour is pure in the other. Throughout this section suppose the tree is absent.
+
+\paragraph{A dense set of endpoints.}
+Let $Y$ be $h$ vertices disjoint from a set $O$ of size $D$ in $W$, each missing at most $m-1$ blue neighbours in $O$. There can be no blue edge from a blue-accessible $x\in W\setminus Y$ to any $y_1\in Y$. Indeed order $Y$ starting at $y_1$. Consecutive pairs have at least $D-2(m-1)\ge h+1$ common blue neighbours in $O$. Choose distinct connectors for the $h-1$ gaps, avoiding $x$. Prepend $b,a,x$ with $a\in L$ blue-adjacent to $x$. This gives $3+h+(h-1)=2p$ spine vertices. The last vertex has at least $D-(m-1)-h\ge m$ unspent blue neighbours in $O$. Reserve $L\setminus\{a\}$ at $b$. In particular at most $m-1$ points of $O$ are blue-accessible. Also for any prescribed cyclic order of $Y$ one can choose $h$ distinct common neighbours in $O$ for its $h$ gaps to obtain a blue $2h$-cycle. Both conclusions are symmetric.
+
+\paragraph{Using the entire remainder.}
+For a red $2h$-cycle $C\subset W$ put $O=W\setminus V(C)$. Call a cycle point high if it has at least $m$ red neighbours in $O$. If $O$ has at least $m$ blue-accessible vertices, there are at least $h+1$ high points: otherwise $h$ other points are blue-dense as above. Fix a cyclic orientation of $C$. For each high endpoint, traverse all $2h$ cycle points backwards to determine the start of a red path ending there. Such starts form a set $X$ of at least $h+1$ blue-pure points, since a red entry $r,a$ would finish. Traversing only $2h-1$ points instead gives starts $Y$ of the same size, blue-complete to the red-accessible set $V$ in $O$. Indeed an entry $r,a,v$ with $v\in V$ would work: at most one red leaf is lost to $v$, and the omitted cycle point is a red neighbour of the endpoint. Both sets are cyclic shifts of the high-endpoint set along $C$, so $|X\cap Y|\ge2$.
+
+In fact $s=|V|\ge h$ is impossible. If $h\le s<h+m$, then $|O\setminus V|\ge m$ and these vertices are blue-pure. Make a blue path on $2h+1$ vertices alternating between $h+1$ points of $Y$ and $h$ of $V$, with both endpoints in $X\cap Y$. Append $a\in L$. At the first endpoint take $n$ leaves in $L\setminus\{a\}$, and at $a$ take $m$ leaves in $O\setminus V$. The same path works for larger $s$ if $|X\setminus Y|\ge m$, using leaves there instead.
+
+If $s\ge h+m$ and $|X\setminus Y|<m$, there are at least three points in $X\cap Y$. Put $Q=L\cup V$. A blue edge inside $Q$ yields a blue spine with endpoints in $X\cap Y$, using $p$ points of $Y$ and $p$ of $Q$. In detail, start at a common point. For an edge in $L$ go through both its endpoints to a second common point. For an edge joining $L$ to $V$, take its $L$ endpoint first and then its $V$ endpoint to a second common point. For an edge inside $V$ use the same pattern. From the second common point continue alternating via fresh $V$ and $Y$ vertices to a third common point, reserving that last vertex until the end. Even if the edge was in $V$, at most $p$ points of $V$ are required. Both endpoints see all $Q$, and $|Q|-p=n+1+s-p\ge n+m$.
+Thus $Q$ is a red clique. Two independent red edges from $Q$ to $C$ yield a red spine with both ends in $Q$. Between their cycle ends use the longer cycle arc, of order $\ell$ between $p$ and $2p-2$. Extend the two matching edges in the clique to spend exactly $2p-\ell$ clique vertices (at least two). Since $|Q|\ge n+m+p$, the clique supplies all leaves. Without a matching of size two, the red cut edges form a star or are absent; deleting its centre gives a blue cut with sides at least $2h-1\ge m+p$ and $|Q|-1\ge n+p$. This proves the whole-cycle assertion, including its colour reversal.
+
+\paragraph{One fewer outside entry.}
+Suppose $C$ is blue, at least $m$ red-accessible points lie outside it, and at least $h-1$ blue-accessible points lie outside it. The whole-cycle argument, with colours exchanged, excludes $h$ or more. Let $E$ be the $h-1$ outside blue-accessible points. The other outside points form a red-pure set $Z$ of size $D-h+1\ge2m$. The blue high endpoints give a set $X$ of at least $h+1$ starts, all red-pure.
+
+At most $h-1$ cycle points have a blue neighbour in $E$. Otherwise the paths of order $2h-1$ from $h$ such starts end at distinct vertices each having at most $m-1$ blue neighbours outside (use the prefix $b,a,e$ and the omitted cycle vertex). These endpoints are red-dense, contrary to the $m$ outside red-accessible points. Thus a set $J$ of $h+1$ cycle vertices is red-complete to $E$. Fix two anchors in $X\cap J$, whose size is at least two.
+
+For $z\in Z$, a red edge from $z$ to $b$ or to any $x\in X$ other than the two anchors gives a red tree. Denote its other end by $y$. Alternate $h$ points of $J\setminus\{y\}$ with $E$, beginning and ending at the anchors. Prepend $z,a_1$ and append $a_2$, where $a_1,a_2$ are distinct in $L$. At $z$ use $y$ and the remaining $n-1$ points of $L$. At $a_2$ use $m$ points of $Z\setminus\{z\}$. Consequently $bz$ and $zx$ are blue for every such $x,z$. Choose one such start $x$, traverse all of $C$ to its high endpoint, and prefix $b,z$. Choose $z$ so that $m$ outside blue leaves survive: fix those $m$ leaves first, then choose $z$ from $Z$ outside them. Use $L$ for the leaves at $b$. This proves the assertion in both colours.
+
+\paragraph{Two large accessible sets.}
+If each colour has at least $2h-2$ accessible vertices, reserve $m$ in each colour disjointly, possible since $2h-2\ge2m$. The remaining order is at least $3h-1=r(C_{2h})$ by the published cycle theorem \cite{rosta,fs} ($h\ge4$). For a monochromatic cycle there, the opposite colour has $m$ entries outside. The high-endpoint argument forces at least $h+1$ opposite-pure vertices on the cycle. Thus at most $h-1$ cycle points are accessible in its colour, leaving at least $h-1$ such points outside. The preceding paragraph finishes.
+
+\paragraph{An intermediate accessible set.}
+Take the smaller accessible set to be the blue set $B_0$, of size $h-1\le c\le2h-3$. Suppose $w\ge4h-3$. Reserve $h-1$ points of $B_0$ and take a monochromatic $2h$-cycle $C$ in the rest of $W\cup\{r\}$, of order at least $3h-1$. If $C$ uses $r$, pick a red-pure vertex $r'\in W\setminus V(C)$ (possible since $W$ has $w-c\ge2h$ red-pure points and $C$ uses at most $2h-1$ of them), replace the polarized pair $(r,b,L)$ by $(r',b,L)$, and redefine $W=(W\setminus\{r'\})\cup\{r\}$. Since both $r$ and $r'$ are red-pure relative to $L$, the blue-accessible set $B_0$, its size $c$, the $h-1$ reserved vertices of $B_0$, $|W|=w$, and the outside size $D=w-2h$ are all preserved, while now $C\subseteq W$. At most $c-(h-1)\le h-2$ cycle points are not red-pure. A red cycle would have at least $h+1$ blue-pure points by the reserved blue entries. A blue cycle with $m$ red entries outside is excluded by the preceding argument.
+
+For the remaining blue cycle $C$, put $O=W\setminus V(C)$. At least $D-m+1\ge h+m$ points of $O$ are blue-pure. Choose $h$ of them as $E$. At most $f=c-(D-m+1)$ points of $C$ fail to be red-pure, since all points that fail are blue-accessible. In particular
+\[
+ f\le\min(m-1,h-m-3),\qquad 2f\le(m-1)+(h-m-3)=h-4<h
+\]
+by $D\ge2h-3$ and $D\ge h+2m-1$ (a negative bound already contradicts this case).
+If at most $h-1$ cycle points have a blue edge to $E$, choose $h+1$ points red-complete to $E$, including two red-pure endpoints. Alternate through $E$ and append $a\in L$. The first endpoint uses the other $n$ points of $L$. At $a$ there are at least $w-c-(h+1)\ge h-1\ge m$ unspent red-pure leaves.
+
+Otherwise take $h$ starts with blue edges to $E$. The three-vertex blue prefix again gives $h$ red-dense endpoints. Order them cyclically with no two red-inaccessible endpoints consecutive, possible because the at most $f$ inaccessible endpoints can be placed in distinct gaps between the at least $h-f>f$ accessible ones. Insert distinct red connectors from $O$ by the dense-endpoint count to obtain a new red $2h$-cycle $C'\subseteq W$, and set $O'=W\setminus V(C')$. Each connector in $C'$ is next to a red-accessible endpoint. Traverse all of $C'$ from that endpoint, ending at the connector, after a red prefix $r,a$. Thus each connector has at most $m-1$ red neighbours in $O'$. These $h$ blue-dense connectors contradict the at least $D-m+1-h\ge m$ blue-pure points of $O$ remaining in $O'$.
+
+\paragraph{At most $h-2$ blue-accessible points.}
+Let $P=(W\setminus B_0)\cup\{r\}$, red-complete to $L$. Its size is at least $\max(n+p,2m+2p)$. If $|L|\ge m+p$ the cut suffices. Consider first the remaining cases with $p-1\le n\le m+p-2$. Any red edge in $P$ gives a red spine between two $L$ points using $p$ distinct points on each side: alternate except for the edge inside $P$. At least $|P|-p\ge n+m$ points in $P$ remain for the leaves. Thus $P$ is a blue clique. A blue edge from $b$ to $P$ finishes by a rooted broom on $2p-1+m$ vertices in $P$. A blue edge from $x\in B_0$ to $P$ finishes by the prefix $b,a,x$ and a rooted broom on $2p-3+m$ vertices in $P$. Otherwise $P$ is red-complete to its entire complement. If $|P|\ge n+m+2p$ its clique suffices; else $N-|P|\ge m+p$ and the cut suffices. This includes $B_0=\varnothing$.
+
+\paragraph{Short leaf sets.}
+Suppose $c\le h-2$, $n\le p-2$, and put $g=2(p-n-1)$. We prove the small-set branch whenever $g\le\min(n,m+1)$. Retain $P$ from above and write $T_0=2p+n+m$. A red linear forest with $g+1$ edges in at most $n$ nontrivial components in $P$ suffices. Add singletons until it has $n$ components. It uses $g+1+n=2p-n-1$ vertices. Thread the components between the $n+1$ vertices of $L$, with both ends in $L$. At least $2p+2m-(2p-n-1)\ge n+m$ vertices of $P$ remain for leaves.
+
+Partition $P$ into red paths (singletons allowed), maximizing the total number of path edges. Endpoints of distinct paths have no red edge between them, since the paths could be joined. If there are at most $g$ edges, taking one endpoint per path gives a blue clique $K$ with $q=|K|\ge |P|-g$. If there are more, retain $g+1$ edges. They occupy at most $n$ components when $g<n$, by taking subpaths successively. When $g=n$ the same holds if any path has two edges: retain those first and continue with consecutive edges of paths. If every path has at most one edge, the entire red graph on $P$ is a matching with possible isolated vertices, by the endpoint property.
+
+In the matching case every point in $P$ misses at most one blue neighbour among the other points. A blue edge from $b$ or $B_0$ into $P$ permits the same rooted brooms as above: the minimum blue degree is at least $|P|-2\ge2p+m-2$, sufficient for greedy embedding. Otherwise $P$ is red-complete to its complement. For $|P|<T_0$ the red cut suffices as above. For $|P|\ge T_0$ take a blue path of order $2p$ in $P$. Each end sees at least $n+m-1$ unused points, and their union contains every unused point because the missing edges form a matching. Disjoint leaf sets exist: use the large end's exclusive neighbours first, then common neighbours until it has $n$ leaves.
+
+It remains to treat the clique $K$. Here $q\ge2p+2m-g\ge2p+m-1$ and $q\ge n+p$. Blue entry from $b$ or $B_0$ into $K$ finishes by a rooted broom, so $H=L\cup\{b\}\cup B_0$ is red-complete to $K$. Among the at most $g$ exceptional points of $P\setminus K$, repeatedly take a point and two currently unused blue neighbours in $K$ as a triple. Stop when no triple can be taken. Let $s$ be the number of disjoint triples. If $q+s\ge T_0$, concatenate their blue three-vertex paths via clique edges, filling the spine with clique vertices. This is possible since $3s\le3g\le2p$ by $g\le n$ and $2p=2n+g+2$. Both ends belong to the clique and at least $q+s-2p\ge n+m$ clique leaves remain. For $s=0$ simply use the clique.
+
+Otherwise $H$ together with the untaken exceptional points has size $N-q-s\ge p+m$. Pick the large centre and $m$ future leaves in $H$, then $p-1$ further points of this side. List the centre first and the $p-1$ points next. In the clique excluding the $2s$ used neighbours, each listed point misses at most one red neighbour, by termination (none for $H$). If there is an untaken exceptional point then $s\le g-1$, so the available clique has size at least $2p+2m-3g+2\ge2p-m-1\ge p+2$. If none remains, use the entire clique, red-complete to the list. Insert distinct common red neighbours between consecutive listed points, then append one more red clique neighbour of the last point. Choose this final vertex also adjacent to the $m$ reserved leaves, as every clique vertex sees $H$ in red. The spine uses $p$ clique points and the first centre has $q-p\ge n$ unused clique leaves.
+
+\paragraph{Range and disclosure.}
+The cycle threshold $w\ge4h-3$ is equivalent to $\max(n,2m+p)\ge2p-3$. The long-chain theorem leaves the triples failing its displayed conditions, apart from $m=2$, $2\le n\le p-1$ supplied by Liu and Chen \cite{lc}; only the polarized case requires further work there. In particular, the displayed conditions settle $(p,m,n)=(7,3,4),(7,3,5)$ and every $n\ge p-2$ for $m=2$, $p\in\{5,6,7\}$; combined with \cite{lc}, this determines all $n\ge2$ on the three slices $(p,m)=(5,2),(6,2),(7,2)$. At $(7,3,3)$ the short-leaf forest condition $6\le3$ still fails. An OpenAI Codex assistant developed and drafted the arguments, implemented finite Python checks and typeset the manuscript with Tectonic. Independent mathematical review is invited.
+\begin{thebibliography}{9}
+\bibitem{rosta} V.~Rosta, On a Ramsey-type problem of J.~A.~Bondy and P.~Erd\H{o}s. I, II, \emph{J. Combin. Theory Ser. B} 15 (1973), 94--104, 105--120.
+\bibitem{fs} R.~J.~Faudree and R.~H.~Schelp, All Ramsey numbers for cycles in graphs, \emph{Discrete Math.} 8 (1974), 313--329.
+\bibitem{lc} S.~Liu and G.~Chen, On the Ramsey numbers of even-linked double stars, \emph{Australas. J. Combin.} 94 (2026), 385--402.
+\end{thebibliography}
+\end{document}
