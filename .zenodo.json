@@ -1,0 +1,23 @@
+{
+  "title": "Even-linked double stars without a polarized pair and an exact Ramsey range",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-01",
+  "creators": [
+    {
+      "name": "Li, Cunzhe",
+      "orcid": "0009-0003-2593-5945"
+    }
+  ],
+  "description": "A self-contained cyclic-interval proof of the sharp broom extremal bound, a complete proof of Conjecture 1 of Karamchedu, Karamchedu, Klawe, and Vindas-Melendez (arXiv:2611.19632v1) for all colorings without a polarized pair, and exact long-chain Ramsey ranges determining the full m = 2 slices at p = 5, 6, 7 together with Liu and Chen (2026).",
+  "keywords": [
+    "Ramsey theory",
+    "extremal graph theory",
+    "double stars",
+    "brooms",
+    "combinatorics"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng"
+}

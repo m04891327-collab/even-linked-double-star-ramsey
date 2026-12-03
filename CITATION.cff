@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or verification code, please cite it using the metadata below."
+type: software
+title: "Even-linked double stars without a polarized pair and an exact Ramsey range"
+version: "1.0.0"
+date-released: "2026-12-01"
+license: CC-BY-4.0
+repository-code: "https://github.com/m04891327-collab/even-linked-double-star-ramsey"
+authors:
+  - family-names: "Li"
+    given-names: "Cunzhe"
+    orcid: "https://orcid.org/0009-0003-2593-5945"
+keywords:
+  - "Ramsey theory"
+  - "extremal graph theory"
+  - "double stars"
+  - "brooms"
+  - "combinatorics"
+preferred-citation:
+  type: article
+  title: "Even-linked double stars without a polarized pair and an exact Ramsey range"
+  year: 2026
+  authors:
+    - family-names: "Li"
+      given-names: "Cunzhe"
+      orcid: "https://orcid.org/0009-0003-2593-5945"
+  url: "https://github.com/m04891327-collab/even-linked-double-star-ramsey"
